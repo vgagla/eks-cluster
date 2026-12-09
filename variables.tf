@@ -1,13 +1,13 @@
 variable "aws_region" {
   description = "AWS region to deploy all resources"
   type        = string
-  default     = "ap-south-1"
+  default     = "us-east-1"
 }
 
 variable "project_name" {
   description = "Project name used as a prefix for all resources"
   type        = string
-  default     = "raham"
+  default     = "eks-cluster-automation"
 }
 
 # ───────────────────────────────
@@ -16,7 +16,7 @@ variable "project_name" {
 variable "bastion_ami_id" {
   description = "Ubuntu 22.04 LTS AMI ID for the bastion/admin host (region-specific, update if changing region)"
   type        = string
-  default     = "ami-01a00762f46d584a1" # Ubuntu 22.04 LTS - ap-south-1 (Mumbai)
+  default     = "ami-0e72706534bb166e3" # Ubuntu 22.04 LTS - ap-south-1 (Mumbai)
 }
 
 variable "bastion_instance_type" {
@@ -55,7 +55,7 @@ variable "vpc_cidr" {
 variable "azs" {
   description = "Availability zones to spread the EKS cluster and subnets across"
   type        = list(string)
-  default     = ["ap-south-1a", "ap-south-1b", "ap-south-1c"]
+  default     = ["us-east-1a", "us-east-1b", "us-east-1c"]
 }
 
 variable "public_subnet_cidrs" {
@@ -76,7 +76,7 @@ variable "private_subnet_cidrs" {
 variable "cluster_name" {
   description = "Name of the EKS cluster"
   type        = string
-  default     = "raham-cluster-1"
+  default     = "vijaya-cluster-1"
 }
 
 variable "cluster_version" {
@@ -91,7 +91,7 @@ variable "cluster_version" {
 variable "nodegroup_name" {
   description = "Name of the EKS managed nodegroup"
   type        = string
-  default     = "raham-cluster-ng-1"
+  default     = "vijaya-cluster-ng-1"
 }
 
 variable "node_instance_types" {
